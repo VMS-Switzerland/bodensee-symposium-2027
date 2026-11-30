@@ -26,19 +26,21 @@
     return u.replace(/^\/+/, "");
   }
   var isExternal = function (u) { return /^https?:/i.test(u); };
+  // Web links and documents open in a new tab; page anchors, mail and phone links stay in the page.
+  var opensNewTab = function (u) { return !!u && !/^(#|mailto:|tel:)/i.test(u); };
   function linkAttrs(u) {
-    return 'href="' + esc(u) + '"' + (isExternal(u) ? ' target="_blank" rel="noopener"' : "");
+    return 'href="' + esc(u) + '"' + (opensNewTab(u) ? ' target="_blank" rel="noopener"' : "");
   }
   function btn(url, label, cls) {
     var u = href(url);
     if (!u || !label) return "";
     return '<a class="btn' + (cls ? " " + cls : "") + '" ' + linkAttrs(u) + ">" + esc(label) +
-      (isExternal(u) ? ' <span class="arr" aria-hidden="true">↗</span>' : "") + "</a>";
+      (opensNewTab(u) ? ' <span class="arr" aria-hidden="true">↗</span>' : "") + "</a>";
   }
   function textLink(url, label) {
     var u = href(url);
     if (!u) return esc(label);
-    return "<a " + linkAttrs(u) + ">" + esc(label) + (isExternal(u) ? ' <span aria-hidden="true">↗</span>' : "") + "</a>";
+    return "<a " + linkAttrs(u) + ">" + esc(label) + (opensNewTab(u) ? ' <span aria-hidden="true">↗</span>' : "") + "</a>";
   }
   function fileType(u) {
     var m = str(u).split("?")[0].match(/\.([a-z0-9]{2,5})$/i);
@@ -379,6 +381,10 @@
       if (location.hash.slice(1) === id) { e.preventDefault(); route(); }
     });
     window.addEventListener("hashchange", route);
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("a[href]") : null;
+      if (a && opensNewTab(a.getAttribute("href")) && !a.target) { a.target = "_blank"; a.rel = "noopener"; }
+    }, true);
   }
 
   function load() {
