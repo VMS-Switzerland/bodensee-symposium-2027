@@ -3,10 +3,13 @@
   "themeText": "<p><strong>Coming soon.</strong> The programme will be published here.</p>",
   "scheduleTitle": "Schedule",
   "call": {
-    "status": "upcoming",
-    "title": "Call for contributions",
-    "text": "We will invite museum professionals to share projects, research and experience on the theme of the learning museum. Formats, criteria and the deadline will be published here.",
-    "buttonLabel": "Submit a proposal"
+    "status": "open",
+    "title": "Call for Contributors",
+    "text": "We are looking for contributors from museums and from other sectors – from the five participating countries and from anywhere else – who share concrete experience of how learning helped them master a challenge. Formats: input in the plenary (up to 15 min.), workshop or experience (60–90 min.). All contributions are held in English.",
+    "deadline": "8 January 2027",
+    "buttonLabel": "Apply now",
+    "url": "https://forms.cloud.microsoft/e/cmqVA4c1P0",
+    "file": "uploads/docs/Call_for_Contributors_Bodensee-Symposium_2027_EN.pdf"
   },
   "livestream": {
     "status": "upcoming",
@@ -14,6 +17,13 @@
     "text": "The plenary sessions will be streamed live. The link will be published here before the symposium.",
     "buttonLabel": "Watch the livestream"
   },
+  "documents": [
+    {
+      "title": "Call for Contributors",
+      "description": "Formats, conditions and how to apply – deadline 8 January 2027",
+      "file": "uploads/docs/Call_for_Contributors_Bodensee-Symposium_2027_EN.pdf"
+    }
+  ],
   "documentsTitle": "Documents and downloads",
   "documentsText": "Presentations, the programme as PDF and other materials will be available here."
 }
